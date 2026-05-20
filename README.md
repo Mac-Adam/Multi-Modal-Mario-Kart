@@ -14,6 +14,32 @@ Projekt składa się z 2 kluczowych folderów
 - **Unreal_project** w którym znajduje się gra stworzona z pomocą silnika Unreal Engine
 - **Control_scripts** zawierający skrypty w pythonie umożliwiające wielomodalnościowe sterowanie
 
+### Środowisko
+
+# Unreal Engine
+
+Gra w Unreal Engine została przygotowana w wersji `5.7.4`, w celu uruchomienia gry należy zainstalować środowisko w w.w wersji lub uruchomić plik '.exe' na platformę windows znajdujący się w `realeases` githuba.
+
+# Python (uv)
+
+Aby przygotować środowisko Python ze wszystkimi zależnościami potrzebnymi do uruchomienia skryptów sterujących (w tym bibliotek do obsługi wizji, dźwięku, komunikacji szeregowej oraz klawiatury), użyj menedżera `uv` (lub innego, np. `pip`) i wykonaj poniższe polecenia w katalogu głównym projektu:
+
+```bash
+# 1. Stworzenie wirtualnego środowiska Python 3.11 (nadpisując istniejące, jeśli potrzeba)
+uv venv --python 3.11 --clear
+
+# 2. Instalacja wszystkich zależności z obu plików requirements.txt oraz dodatkowych bibliotek (pyserial, keyboard)
+uv pip install -r requirements.txt -r Control_scripts/Audio/requirements.txt pyserial keyboard
+
+# 3. Aktywacja środowiska w terminalu:
+# PowerShell:
+.venv\Scripts\Activate.ps1
+# CMD:
+.venv\Scripts\activate.bat
+# Linux/macOS:
+source .venv/bin/activate
+```
+
 ### Komunikacja
 
 Komunikacja z grą odbywa się za pomocą protokołu udp i jest zdefiniowana w pliku connection_settings.json.
