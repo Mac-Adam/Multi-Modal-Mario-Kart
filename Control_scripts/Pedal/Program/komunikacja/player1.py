@@ -27,9 +27,9 @@ try:
     serialInst.parity = serial.PARITY_NONE
     serialInst.stopbits = 1
     serialInst.open()
-    print(f"Połączono z {SERIAL_PORT}. Odczyt Throttle z Serial Portu.")
+    print(f"Połączono z {port}. Odczyt Throttle z Serial Portu.")
 except Exception as e:
-    print(f"Błąd portu {SERIAL_PORT}: {e}")
+    print(f"Błąd portu {port}: {e}")
     serialInst = None
 
 # Inicjalizacja UDP
